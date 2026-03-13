@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://bs0x1v1sdw8kq"]
+
+[ext_resource type="Script" uid="uid://ckb88lt8lwcs8" path="res://scripts/grin_slime.gd" id="1_kosqe"]
+[ext_resource type="Texture2D" uid="uid://bcprsv52d45e0" path="res://assets/sprites/slime_green.png" id="1_xw413"]
+[ext_resource type="PackedScene" uid="uid://c74a2dnhu35fq" path="res://scenes/kill_zone.tscn" id="2_kosqe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fba1y"]
+atlas = ExtResource("1_xw413")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knthc"]
+atlas = ExtResource("1_xw413")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f81l"]
+atlas = ExtResource("1_xw413")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhrnq"]
+atlas = ExtResource("1_xw413")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_au6oc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fba1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knthc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f81l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhrnq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pp064"]
+size = Vector2(13, 11.5)
+
+[node name="GrinSlime" type="Node2D"]
+script = ExtResource("1_kosqe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_au6oc")
+autoplay = "default"
+frame_progress = 0.868157
+
+[node name="KillZone" parent="." instance=ExtResource("2_kosqe")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_pp064")
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(0, 5)
+target_position = Vector2(10, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(0, 5)
+target_position = Vector2(-10, 0)

@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://c4wn1146ilba4"]
+
+[ext_resource type="Script" uid="uid://cjc1jlrumndbw" path="res://scripts/purp_slime_edge.gd" id="1_3k00g"]
+[ext_resource type="Texture2D" uid="uid://db3311g0dmvto" path="res://assets/sprites/slime_purple.png" id="2_qknvx"]
+[ext_resource type="PackedScene" uid="uid://c74a2dnhu35fq" path="res://scenes/kill_zone.tscn" id="3_1n7xy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkq8h"]
+atlas = ExtResource("2_qknvx")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujwt7"]
+atlas = ExtResource("2_qknvx")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtj7y"]
+atlas = ExtResource("2_qknvx")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ff1v0"]
+atlas = ExtResource("2_qknvx")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ig0jt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkq8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujwt7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtj7y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ff1v0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgtpq"]
+size = Vector2(13, 13)
+
+[node name="PurpSlimeEdge" type="Node2D"]
+script = ExtResource("1_3k00g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ig0jt")
+autoplay = "default"
+frame = 1
+frame_progress = 0.212702
+
+[node name="KillZone" parent="." instance=ExtResource("3_1n7xy")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_bgtpq")
+
+[node name="RayCastBtmRight" type="RayCast2D" parent="."]
+position = Vector2(7, 8)
+target_position = Vector2(0, 8)
+
+[node name="RayCastBtmLeft" type="RayCast2D" parent="."]
+position = Vector2(-7, 8)
+target_position = Vector2(0, 8)
